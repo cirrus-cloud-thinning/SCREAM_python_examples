@@ -3,12 +3,12 @@
 This is designed to be a useful intro to python analysis using SCREAM model output as example data. Note, this tutorial was created on flight, so will need some adjustments of paths and such to work for you on a new workspace.
 
 Examples included in this tutorial:
+- ```hello.py``` the classic first coding example. Prints "Hello world!" **Start here if first time using python**
 - ```simple_timeseries.py``` A simple script for plotting a timeseries of example data from the decadal SCREAM simulation.
 - ```simple_global_map.py``` Provides a template for plotting data (time-averaged) on a global map or a regional subset using output from the decadal simulation of SCREAM.
 - ```joint_histogram.py``` Provides an example using np.histogram2d() and plotting it.
 
 TODO: 
-
 - [ ] ```zonal_mean_seasonal.py`` Provides a template for generating zonal means and seasonal averages using multiple datasets as input that span an entire year or multiple years.
 - [ ] ```conditionally_sampled_histograms.py``` Provides a template for generating histograms that are conditionally sampled (composite analysis).
 
@@ -65,9 +65,31 @@ salloc --nodes=1 --time=30:00 --account=<your_acct> --reservation=flight-cldera
 ssh <node_allocated_for_interactive_job>
 ```
 
-## Other tips and tricks
+#### Other useful SLURM commands
 
-???
+```squeue``` shows the list of jobs waiting in the queue or running on your machine/HPC (this will show everyone)
+```squeue -u your_user_name``` filters the jobs by your username
+```scancel job_id``` made a mistake with your script? Delete the job before it finishes running
+
+
+#### Why you should use the queue
+
+So you don't get emails that look like this
+
+![](plots/slurm_jobs_email_snippet.png)
+
+## VS Code
+
+[Here](https://code.visualstudio.com/docs/reference/default-keybindings) is a list of shortcuts for VScode. 
+
+
+## Plotting help
+
+[Colomaps](https://matplotlib.org/stable/users/explain/colors/colormaps.html) names and options available
+[named colors](https://matplotlib.org/stable/gallery/color/named_colors.html) give a list of all named colors, otherwise use RGB values
+[E3SM grid help](https://e3sm.atlassian.net/wiki/spaces/DOC/pages/1210023949/Plotting+data+on+SE+native+grid) plotting the unstructured grid (native grid E3SM)
+[strings](https://fstring.help/cheat/) cheatsheet for manipulating strings in python
+[map projections](https://scitools.org.uk/cartopy/docs/v0.15/crs/projections.html) different ways to map the globe (Most common is PlateCarree; old global map was Mercator, new is similar to Robinson)
 
 
 ## Contact me
