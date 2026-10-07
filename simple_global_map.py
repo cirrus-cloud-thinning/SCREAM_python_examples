@@ -15,6 +15,7 @@ For submitting to as a batch job via slurm, see submit_py_scripts.sh
 """
 
 import xarray as xr 
+import uxarray as ux
 import numpy as np
 import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
@@ -37,6 +38,12 @@ def plot_map(infile, var_name, method="tri", savename="plots/example_map.png"):
     ds = ds[[var_name, "lat", "lon"]]
     # Take the time-mean (i.e., mean of the year 2000-01-01)
     ds = ds.mean(dim=["time"])
+    # if you have a 3D variable (select the nearest level)
+    ds = ds.sel(lev=200, method='nearest')
+    # if you know which index that is
+    ds = ds.isel(lev=0)
+    # select a range
+    ds = ds.isel(lat=slice(0,20))
     print(ds)  # Sanity check
 
     # Set up the figure
@@ -64,6 +71,16 @@ def plot_map(infile, var_name, method="tri", savename="plots/example_map.png"):
         lat_reg = np.linspace(-90, 90, int(nlat))
         data_regridded = griddata((lon, lat), ds[var_name], (lon_reg[None,:], lat_reg[:,None]), method="nearest")
         im = ax.pcolormesh(lon_reg, lat_reg, data_regridded, transform=proj)
+    elif method=="scatter":
+        # Plot actual grid points
+        ax.scatter(lon, lat, c=ds[var_name])
+    elif method=="native":
+        # uxarray
+        grid_file="/projects/cct/e3sm/grids/CAx32pg2_scrip.nc"
+        uxds = ux.open_dataset(grid_file, INPUT_FILE, chunks=-1)
+        uxds["random_data_face"].plot(
+    cmap="viridis", title="UxDataArray Plot Accessor", aspect=1
+)
     else:
         # user input invalid method
         raise ValueError(f"method {method} not known")

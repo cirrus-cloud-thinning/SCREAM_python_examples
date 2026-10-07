@@ -8,7 +8,7 @@ timeseries with example data.
 Run this file via 
     ./simple_timeseries.py
 """
-import xarray as xr 
+import xarray as xr
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -21,7 +21,7 @@ CASE_NAME = f"output.scream.decadal.monthlyAVG_ne30pg2"
 INPUT_FILES=f"{SCREAM_DATA_DIR}/{CASE_NAME}/{CASE_NAME}.AVERAGE.nmonths_x1.2000-*.nc"
 
 # Load multiple files into one dataset
-ds = xr.open_mfdataset(INPUT_FILES)
+ds = xr.open_mfdataset(INPUT_FILES, concat_dim="t")
 ds = ds.assign_coords(time=("time", pd.to_datetime([str(t) for t in ds.time.values])))
 iwp_mean = ds["IceWaterPath"].mean(dim=["ncol"])
 lwp_mean = ds["LiqWaterPath"].mean(dim=["ncol"])
@@ -43,3 +43,5 @@ ax[1].legend()
 plt.savefig("plots/simple_timeseries.png")
 print("saved as plots/simple_timeseries.png")
 plt.close()
+
+
